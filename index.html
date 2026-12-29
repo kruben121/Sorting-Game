@@ -1,24 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sorting Game</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <div class="game-container">
+    <main class="game-container">
         <!--Game Header-->
         <header>
             <h1>Shape & Sort</h1>
-        <h2>Game</h2>
-    </header>
-    <section class="progress-container">
-        <p id="progress text">0 / 12 sorted</p>
-        <div class="progress-bar">
-            <div class="progress-fill"></div>
-        </div>
-    </section>
+            <h2>Game</h2>
+        </header>
+        <section class="progress-container">
+            <p id="progress-text">0 / 12 sorted</p>
+            <div class="progress-bar">
+                <div id="progress-fill"></div>
+            </div>
+        </section>
         <!--Sorting containers-->
         <section class="sorting-area">
             <div class="drop-zone" data-shape="circle">
@@ -46,7 +48,8 @@
             <button id="restart-btn">Restart Game</button>
         </section>
 
-
+    </main>
     <script src="script.js"></script>
 </body>
+
 </html>
