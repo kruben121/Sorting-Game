@@ -87,3 +87,73 @@ header p {
     border-radius: 20px;
     transition: width 0.4s ease;
 }
+
+.sorting-area {
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.drop-zone {
+    min-height: 180px;
+    border: 2px dashed;
+    border-radius: 20px;
+    padding: 15px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.drop-zone h2 {
+    font-size: 16px;
+    font-weight: normal;
+}
+
+.drop-zone[data-shape="circle"] {
+    background-color: #e2ebde;
+    border-color: var(--pastel-green);
+}
+
+.drop-zone[data-shape="square"] {
+    background-color: #f1dfd9;
+    border-color: var(--pastel-red);
+}
+
+.drop-zone[data-shape="triangle"] {
+    background-color: #e6e5f1;
+    border-color: var(--pastel-blue);
+}
+
+#shape-pile {
+    position: relative;
+    width: 100%;
+    min-height: 300px;
+    background-color: #ede6db;
+    border: 1px solid #dfd6c7;
+    border-radius: 20px;
+    box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.05);
+}
+
+.game-controls {
+    display:flex;
+    justify-content: center;
+}
+
+#restart-btn {
+    background-color: var(--pastel-green);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 25px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#restart-btn:hover {
+    background-color: #8fa889;
+    transform: translateY(-2px);
+}
+
+#restart-btn:active {
+    transform: scale(0.97);
+}
