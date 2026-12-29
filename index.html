@@ -4,8 +4,49 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sorting Game</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+    <div class="game-container">
+        <!--Game Header-->
+        <header>
+            <h1>Shape & Sort</h1>
+        <h2>Game</h2>
+    </header>
+    <section class="progress-container">
+        <p id="progress text">0 / 12 sorted</p>
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+    </section>
+        <!--Sorting containers-->
+        <section class="sorting-area">
+            <div class="drop-zone" data-shape="circle">
+                <h2>Circles</h2>
+            </div>
+
+            <div class="drop-zone" data-shape="square">
+                <h2>Squares</h2>
+            </div>
+
+            <div class="drop-zone" data-shape="triangle">
+                <h2>Triangles</h2>
+            </div>
+
+
+        </section>
+
+        <!--Random Shape Pile-->
+        <section class="shape-pile">
+
+        </section>
+
+        <!--Game Controls-->
+        <section class="game-controls">
+            <button id="restart-btn">Restart Game</button>
+        </section>
+
+
+    <script src="script.js"></script>
 </body>
 </html>
