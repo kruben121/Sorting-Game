@@ -3,15 +3,22 @@ const progressFill = document.getElementById("progress-fill");
 
 const shapePile = document.getElementById("shape-pile");
 const dropZones = document.querySelectorAll(".drop-zone");
+const completionMessage = document.getElementById("completion-message");
+const restartBtn = document.getElementById("restart-btn");
 
 const shapeTypes = ["circle", "square", "triangle"];
 const piecesPerShape = 4;
 
 const totalPieces = shapeTypes.length * piecesPerShape;
 
+const completeSound = new Audio("sounds/complete.mp3");
+completeSound.volume = 0.5;
+
+const dropSound = new Audio("sounds/drop.mp3");
+dropSound.volume = 0.2;
+
+
 let sortedPieces = 0;
-
-
 
 function generateShape() {
 
@@ -126,8 +133,14 @@ function enableDragging(piece) {
 
                 matched = true;
 
+                //play drop sound
+                dropSound.currentTime = 0;
+                dropSound.play().catch(error => console.log(error));
+
+                //update progress
                 sortedPieces++;
                 updateProgress();
+                checkCompletion();
 
                 break;
             }
@@ -158,6 +171,43 @@ function updateProgress() {
     progressText.textContent = `${sortedPieces} / ${totalPieces} sorted`;
     progressFill.style.width = `${percentage}%`;
 }
+
+function restartGame() {
+    //remove all pieces
+    const sortedShapes = document.querySelectorAll(".shape.sorted");
+    sortedShapes.forEach(function(piece) {
+        piece.remove();
+    });
+    
+    //hide completion message
+    completionMessage.hidden = true;
+
+    //stop and reset audio
+    completeSound.pause();
+    completeSound.currentTime = 0;
+
+    //reset counter
+    sortedPieces = 0;
+
+    //update Progress
+    updateProgress();
+
+    //generate new shapes
+    generateShape();
+}
+
+function checkCompletion() {
+    if (sortedPieces === totalPieces) {
+        completionMessage.hidden = false;
+        completeSound.currentTime = 0;
+
+        completeSound.play().catch(function(error) {
+            console.log("Unable to play sound:", error);
+        });
+    }
+}
+
+restartBtn.addEventListener("click", restartGame);
 
 generateShape();
 updateProgress();
