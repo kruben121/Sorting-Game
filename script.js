@@ -2,6 +2,8 @@
 
 const shapePile = document.getElementById("shape-pile");
 
+const dropZones = document.querySelectorAll(".drop-zone");
+
 const shapeTypes = ["circle", "square", "triangle"];
 const piecesPerShape = 4;
 
@@ -40,11 +42,104 @@ function generateShape() {
             piece.style.top = randomY + "px";
             piece.style.transform = `rotate(${randomRotation}deg)`;
 
+            //Add the shape to the pile
             shapePile.appendChild(piece);
 
+            //Make the shape draggable
+            enableDragging(piece);
             
         }
     }
+}
+
+function enableDragging(piece) {
+
+    let activePointer = null;
+    let startX;
+    let startY;
+    let originalRotation;
+
+    //Pick up the shapes
+    piece.addEventListener("pointerdown", function(event) {
+
+        if (piece.classList.contains("sorted")) return;
+        if (activePointer !== null) return;
+        if (event.button !== 0) return;
+
+        activePointer = event.pointerId;
+
+        startX = event.clientX;
+        startY = event.clientY;
+
+        originalRotation = piece.style.transform;
+
+        piece.classList.add("dragging");
+
+        piece.setPointerCapture(event.pointerId);
+    });
+
+    //Move the shape
+    piece.addEventListener("pointermove", function(event) {
+
+        if (event.pointerId !== activePointer) return;
+
+        const moveX = event.clientX - startX;
+        const moveY = event.clientY - startY;
+
+        piece.style.transform = `translate(${moveX}px, ${moveY}px) ${originalRotation}`;
+    });
+
+    //Release the shape
+    piece.addEventListener("pointerup", function(event){
+
+        if (event.pointerId !== activePointer) return;
+
+        activePointer = null;
+
+        piece.classList.remove("dragging");
+
+        let matched = false;
+
+        for (let zone of dropZones) {
+            const rect = zone.getBoundingClientRect();
+
+            const insideZone = 
+                event.clientX >= rect.left &&
+                event.clientX <= rect.right &&
+                event.clientY >= rect.top &&
+                event.clientY <= rect.bottom;
+
+            if (insideZone && piece.dataset.shape === zone.dataset.shape) {
+                zone.appendChild(piece);
+
+                piece.classList.add("sorted");
+
+                piece.style.left = "";
+                piece.style.top = "";
+                piece.style.transform = "none";
+
+                matched = true;
+
+                break;
+            }
+        }
+
+        //Return to original position if incorrect
+        if (!matched) {
+            piece.style.transform = originalRotation;
+        }
+    });
+
+    //Handle interrrupted touch gestures
+    piece.addEventListener("pointercancel", function(event) {
+
+        if (event.pointerId !== activePointer) return;
+
+        activePointer = null;
+
+        piece.classList.remove("dragging");
+        piece.style.transform = originalRotation;
+    });
 }
 
 generateShape();
