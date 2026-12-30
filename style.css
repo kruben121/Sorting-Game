@@ -59,12 +59,12 @@ header p {
     overflow: hidden;
 }
 
-.progress-fill {
+#progress-fill {
     width: 0%;
     height: 100%;
     background-color: var(--pastel-green);
     border-radius: 20px;
-    transition: width 0.4s ease;
+    transition: width 0.6s ease;
 }
 
 .sorting-area {

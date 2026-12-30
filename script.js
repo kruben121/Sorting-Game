@@ -1,11 +1,17 @@
-
+const progressText = document.getElementById("progress-text");
+const progressFill = document.getElementById("progress-fill");
 
 const shapePile = document.getElementById("shape-pile");
-
 const dropZones = document.querySelectorAll(".drop-zone");
 
 const shapeTypes = ["circle", "square", "triangle"];
 const piecesPerShape = 4;
+
+const totalPieces = shapeTypes.length * piecesPerShape;
+
+let sortedPieces = 0;
+
+
 
 function generateShape() {
 
@@ -120,6 +126,9 @@ function enableDragging(piece) {
 
                 matched = true;
 
+                sortedPieces++;
+                updateProgress();
+
                 break;
             }
         }
@@ -142,4 +151,13 @@ function enableDragging(piece) {
     });
 }
 
+function updateProgress() {
+
+    const percentage = (sortedPieces/totalPieces) * 100;
+
+    progressText.textContent = `${sortedPieces} / ${totalPieces} sorted`;
+    progressFill.style.width = `${percentage}%`;
+}
+
 generateShape();
+updateProgress();
